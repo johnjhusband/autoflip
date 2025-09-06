@@ -1,0 +1,3310 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Labels - 4x6 Thermal Printer</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f0f0;
+    }
+    
+    /* Label styles - each label is exactly 4x6 inches */
+    .label {
+      width: 4in;
+      height: 6in;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 0.25in;
+      page-break-after: always;
+      page-break-inside: avoid;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.5in; /* For screen viewing */
+    }
+    
+    /* Header with callout code and category */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.2in;
+      border-bottom: 3px solid black;
+      padding-bottom: 0.1in;
+    }
+    
+    .callout {
+      font-size: 48pt;
+      font-weight: bold;
+      line-height: 1;
+    }
+    
+    .category {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 0.1in;
+      background: #000;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    
+    /* SKU */
+    .sku {
+      font-size: 10pt;
+      color: #666;
+      margin-bottom: 0.15in;
+    }
+    
+    /* Title */
+    .title {
+      font-size: 14pt;
+      font-weight: bold;
+      line-height: 1.2;
+      margin-bottom: 0.15in;
+      word-wrap: break-word;
+    }
+    
+    /* Details grid */
+    .details {
+      display: flex;
+      gap: 0.5in;
+      margin-bottom: 0.15in;
+    }
+    
+    .detail-item {
+      font-size: 12pt;
+    }
+    
+    .detail-label {
+      font-weight: bold;
+    }
+    
+    .detail-value {
+      margin-left: 5px;
+    }
+    
+    /* Description */
+    .description {
+      font-size: 10pt;
+      line-height: 1.3;
+      flex-grow: 1;
+      margin-bottom: 0.15in;
+      overflow: hidden;
+    }
+    
+    /* Footer with write-in fields */
+    .footer {
+      border-top: 1px solid #ccc;
+      padding-top: 0.1in;
+      font-size: 11pt;
+    }
+    
+    .bin-location,
+    .notes {
+      margin-bottom: 0.1in;
+      display: flex;
+      align-items: baseline;
+    }
+    
+    .bin-location::before {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #999;
+      margin-left: 0.1in;
+    }
+    
+    .notes::before {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #999;
+      margin-left: 0.1in;
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+      }
+      
+      .label {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+      }
+      
+      /* Hide everything except labels */
+      .no-print {
+        display: none;
+      }
+    }
+    
+    /* Screen preview helpers */
+    @media screen {
+      body {
+        padding: 1in;
+      }
+      
+      .instructions {
+        background: #fffbdd;
+        border: 2px solid #f0d000;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+      }
+      
+      .instructions h1 {
+        margin-bottom: 10px;
+      }
+      
+      .instructions ul {
+        margin-left: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="instructions no-print">
+    <h1>🏷️ Thermal Printer Labels (4x6)</h1>
+    <p><strong>Printing Instructions:</strong></p>
+    <ul>
+      <li>Use 4x6 thermal labels</li>
+      <li>Print settings: No margins, 100% scale, Portrait orientation</li>
+      <li>Select your thermal printer (Munbyn, Rollo, etc.)</li>
+      <li>Each item prints on its own label</li>
+    </ul>
+    <p><strong>Label Contents:</strong> Callout code, category, title, condition, price, and description</p>
+  </div>
+  
+  
+      <div class="label">
+        <div class="header">
+          <div class="callout">C01</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-CRB-2508-001</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [C01]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | light wear with minor scratches | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S02</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-002</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [S02]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | visible wear and slight scuffing | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H03</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-003</div>
+        <div class="title">| Burberry Monogram Canvas Bag | Canvas | Brown [H03]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$300</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Burberry Monogram Canvas Bag | canvas | Size standard size | light wear, good overall condition | MSRP $800. I'm here for any questions. Enjoy 20 free flips at...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H04</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-004</div>
+        <div class="title">| Boca's Bag | Leather | Beige | Artisanal [H04]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible, overall good condition. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C05</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-CRB-2508-005</div>
+        <div class="title">| Boca's Bag | Leather | Black and Burgundy | Artisanal [C05]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H06</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-006</div>
+        <div class="title">| Laura Di Maggio Bag | Leather | Black [H06]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Laura Di Maggio | leather | Minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H07</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-007</div>
+        <div class="title">| Carlos Falchi Bag | Leather | Gray [H07]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Carlos Falchi | leather | Minor signs of wear. | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H08</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-008</div>
+        <div class="title">| Boca's Bag | Leather | Tan | Artisanal [H08]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H09</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-009</div>
+        <div class="title">| Boca's Bag | Leather | Yellow | Artisanal [H09]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H10</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-010</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H10]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H11</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-011</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H11]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | visible wear and creasing | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H12</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-012</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H12]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible, overall good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H13</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-013</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H13]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H14</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-014</div>
+        <div class="title">| Boca's Bag | Patent Leather | Black | Artisanal [H14]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | patent leather | minor signs of wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T15</div>
+          <div class="category">Tote</div>
+        </div>
+        <div class="sku">BB-TOT-2508-015</div>
+        <div class="title">| Boca's Patchwork Tote | Fabric | Multicolor | Artisanal [T15]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's Patchwork Tote | Fabric | Size Standard tote size | Minimal visible wear, good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips a...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H16</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-016</div>
+        <div class="title">| Christiana Bag | Polyester | Red [H16]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Christiana | polyester | minimal visible wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S17</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-017</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [S17]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H18</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-018</div>
+        <div class="title">| Boca's Bag | Leather | Brown and Gold | Artisanal [H18]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H19</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-019</div>
+        <div class="title">| Paris Handbags Bag | Genuine Leather | Gold [H19]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Paris Handbags | genuine leather | Minor wear visible, overall good condition | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H20</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-020</div>
+        <div class="title">| Boca's Bag | Beaded | Red | Artisanal [H20]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | beaded | minimal visible wear | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S21</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-SAT-2508-021</div>
+        <div class="title">| Dooney & Bourke DB Logo Satchel | Canvas and Leather [S21]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Dooney & Bourke DB Logo Satchel | canvas and leather | Size standard size | minor wear on leather trim | MSRP $300. I'm here for any questions. Enjoy 20 free f...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S22</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-022</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [S22]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">B23</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-BCK-2508-023</div>
+        <div class="title">| Boca's Backpack | Leather | Brown | Artisanal [B23]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Moderate wear with visible signs of use. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H24</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-024</div>
+        <div class="title">| Boca's Bag | Leather | Gold | Artisanal [H24]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S25</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-SHL-2508-025</div>
+        <div class="title">| Hobo The Original | Leather | Red [S25]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Hobo The Original | leather | some visible wear on the leather | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H26</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-026</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H26]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | visible wear and creasing | MSRP $500. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H27</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-027</div>
+        <div class="title">| M.C. Bag | Leather | Brown [H27]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: M.C. | leather | Visible wear and creasing on the leather. | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S28</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-028</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [S28]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H29</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-029</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H29]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible, good overall condition | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H30</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-030</div>
+        <div class="title">| Boca's Bag | Canvas | Black | Artisanal [H30]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H31</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-031</div>
+        <div class="title">| Boca's Bag | Canvas | Black | Artisanal [H31]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S32</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-032</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [S32]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Visible wear and slight creasing. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H33</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-033</div>
+        <div class="title">| Boca's Bag | Leather | Olive Green | Artisanal [H33]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | some visible wear and creasing | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H34</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-034</div>
+        <div class="title">| Boca's Bag | Leather and Possibly Canvas | Navy and Multi-colored [H34]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather and possibly canvas | minor signs of wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C35</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-CRB-2508-035</div>
+        <div class="title">| Boca's Bag | Leather and Canvas | Blue, Pink | Artisanal [C35]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather and canvas | minimal visible wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H36</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-036</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H36]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Visible wear and slight scratches on the surface. | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H37</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-037</div>
+        <div class="title">| Boca's Bag | Suede | Brown | Artisanal [H37]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | suede | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W38</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-038</div>
+        <div class="title">| Oakley Wallet | Leather | Brown [W38]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Oakley | leather | Minor wear visible, overall good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H39</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-039</div>
+        <div class="title">| Boca's Bag | Snake Leather | Brown | Artisanal [H39]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | snake leather | minor wear visible | MSRP $500-800. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H40</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-040</div>
+        <div class="title">| Guess Bag | Leather | Brown [H40]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Guess | leather | Minor scratches and signs of use. | MSRP $120. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H41</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-041</div>
+        <div class="title">| Boca's Bag | Leather | Pink | Artisanal [H41]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | some visible wear and minor scratches | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H42</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-042</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H42]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $400. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C43</div>
+          <div class="category">Clutch</div>
+        </div>
+        <div class="sku">BB-CLT-2508-043</div>
+        <div class="title">| Boca's Clutch | Fabric | Multicolor | Artisanal [C43]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | fabric | minor wear visible | MSRP $80. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S44</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-044</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [S44]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$100</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H45</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-045</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H45]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Size small | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C46</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-CRB-2508-046</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [C46]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C47</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-CRB-2508-047</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [C47]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$100</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $250. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H48</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-048</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H48]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H49</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-049</div>
+        <div class="title">| Boca's Bag | Canvas | Brown | Artisanal [H49]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minor wear visible on edges | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H50</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-050</div>
+        <div class="title">| Texier Bag | Leather | Brown [H50]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Texier | leather | Minor wear visible on hardware and leather. | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C51</div>
+          <div class="category">Clutch</div>
+        </div>
+        <div class="sku">BB-CLT-2508-051</div>
+        <div class="title">| Boca's Clutch | Leather | Brown | Artisanal [C51]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | visible wear and slight creasing | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C52</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-CLT-2508-052</div>
+        <div class="title">| Dooney & Bourke Bag | Leather | Red [C52]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Dooney & Bourke | leather | Minor wear visible on the surface. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W53</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-053</div>
+        <div class="title">| Boca's Wallet | Leather | Red | Artisanal [W53]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Size standard size | minor wear visible on edges | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W54</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-054</div>
+        <div class="title">| Lodis Wallet | Leather | Red [W54]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Lodis | leather | Minor wear visible, overall good condition. | MSRP $120. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H55</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-055</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H55]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S56</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-SHL-2508-056</div>
+        <div class="title">| Hobo The Original | Leather | Red [S56]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Hobo The Original | leather | Minor wear visible on the leather. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T57</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-TOT-2508-057</div>
+        <div class="title">| Michael Kors Bag | Leather | Teal | Top Searched Bag [T57]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Michael Kors | leather | Minor wear on straps and edges. | MSRP $250. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C58</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-CRB-2508-058</div>
+        <div class="title">| Coach Bag | Canvas and Leather | Cream and Navy [C58]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Coach | canvas and leather | light wear visible, overall good condition | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H59</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-059</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H59]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H60</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-060</div>
+        <div class="title">| Boca's Bag | Suede and Leather | Burgundy and Black | Artisanal [H60]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | suede and leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H61</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-061</div>
+        <div class="title">| Gucci Unknown | Leather | Black [H61]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$300</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Gucci unknown | leather | minor wear visible | MSRP $800. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S62</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-062</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [S62]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear and creasing visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S63</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-063</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [S63]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$100</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S64</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-SHL-2508-064</div>
+        <div class="title">| Hobo The Original | Leather | Black [S64]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Hobo The Original | leather | Size standard size | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H65</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-065</div>
+        <div class="title">| Lifetime Leather Bag | Full-grain Cowhide Leather | Black [H65]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Lifetime Leather | full-grain cowhide leather | minimal visible wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H66</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-066</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H66]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible, overall good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H67</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-067</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H67]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Size standard size | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W68</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-068</div>
+        <div class="title">| Boca's Wallet | Leather | Brown | Artisanal [W68]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible, good overall condition | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H69</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-069</div>
+        <div class="title">| Boca's Bag | Leather | Burgundy | Artisanal [H69]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible on the surface | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T70</div>
+          <div class="category">Tote</div>
+        </div>
+        <div class="sku">BB-TOT-2508-070</div>
+        <div class="title">| Michael Kors Jet Set Tote | Suede | Yellow | Trending for Fall [T70]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Michael Kors Jet Set Tote | suede | Size standard tote size | minor signs of wear, generally good condition | MSRP $198. I'm here for any questions. Enjoy 20 f...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T71</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-TOT-2508-071</div>
+        <div class="title">| Boca's Bag | Canvas | Black | Artisanal [T71]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H72</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-072</div>
+        <div class="title">| Bottega Veneta Pouch | Leather | Red [H72]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$600</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Bottega Veneta Pouch | leather | Size standard size | minimal visible wear | MSRP $1200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H73</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-073</div>
+        <div class="title">| Boca's Bag | Leather | Dark Green | Artisanal [H73]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T74</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-TOT-2508-074</div>
+        <div class="title">| Boca's Bag | Leather | Yellow-green | Artisanal [T74]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H75</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-075</div>
+        <div class="title">| Bobo Luxe Bag | Canvas | Yellow [H75]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$100</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Bobo Luxe | canvas | Minor signs of wear, generally good condition. | MSRP $250. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S76</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-076</div>
+        <div class="title">| Boca's Bag | Leather | Yellow | Artisanal [S76]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Visible wear and slight discoloration. | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W77</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-WLT-2508-077</div>
+        <div class="title">| Hobo Not Visible | Leather | Green [W77]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Hobo not visible | leather | visible wear and slight creasing | MSRP $120. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W78</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-078</div>
+        <div class="title">| Hobo Wallet | Leather | Yellow [W78]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$40</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Hobo | leather | Minor wear visible, good overall condition. | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C79</div>
+          <div class="category">Clutch</div>
+        </div>
+        <div class="sku">BB-CLT-2508-079</div>
+        <div class="title">| Boca's Clutch | Leather | Red | Artisanal [C79]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Visible wear and creasing on the leather. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W80</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-080</div>
+        <div class="title">| Ted Baker Wallet | Leather | Navy Blue [W80]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Ted Baker | leather | Minor wear visible on edges. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T81</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-TOT-2508-081</div>
+        <div class="title">| Boca's Bag | Leather | Navy | Artisanal [T81]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H82</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-082</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H82]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H83</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-083</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [H83]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$75</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $200. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H84</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-084</div>
+        <div class="title">| Boca's Bag | Leather | Black | Artisanal [H84]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$300</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor scratches and signs of wear | MSRP $800. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H85</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-085</div>
+        <div class="title">| Boca's Bag | Leather | Tan | Artisanal [H85]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible, overall good condition. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H86</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-086</div>
+        <div class="title">| Rebecca Minkoff Bag | Leather | Tan [H86]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Rebecca Minkoff | leather | Minor wear visible on the leather. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H87</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-087</div>
+        <div class="title">| Boca's Bag | Suede and Leather | Brown | Artisanal [H87]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | suede and leather | Minor wear visible on leather and suede. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">B88</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-BCK-2508-088</div>
+        <div class="title">| Boca's Backpack | Leather | Yellow | Artisanal [B88]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible, good overall condition. | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W89</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-089</div>
+        <div class="title">| Vera Bradley Wallet | Cotton | Black, Yellow | Boho-Prep [W89]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$25</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Vera Bradley | cotton | light wear, no visible damage | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W90</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-090</div>
+        <div class="title">| Marshall Wallet | Leather | Brown [W90]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Marshall | leather | Minor signs of wear, overall good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W91</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-091</div>
+        <div class="title">| Nautica Wallet | Leather | Black [W91]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Nautica | leather | minor signs of wear | MSRP $75. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W92</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-092</div>
+        <div class="title">| Nautica Wallet | Leather | Black [W92]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$25</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Nautica | leather | minimal visible wear, appears well-maintained | MSRP $60. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W93</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-093</div>
+        <div class="title">| Steve Madden Wallet | Yellow [W93]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Steve Madden | minimal visible wear | MSRP $60. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">C94</div>
+          <div class="category">Clutch</div>
+        </div>
+        <div class="sku">BB-CLT-2508-094</div>
+        <div class="title">| Boca's Clutch | Leather | Black | Artisanal [C94]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W95</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-095</div>
+        <div class="title">| MM Wallet | Fabric | Black [W95]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: MM | fabric | Minor wear visible, generally good condition. | MSRP $75. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W96</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-096</div>
+        <div class="title">| Fossil Wallet | Leather | Red [W96]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Fossil | leather | Minor signs of wear, good overall condition. | MSRP $80. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W97</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-WLT-2508-097</div>
+        <div class="title">| Gucci GG Canvas Coin Purse | Canvas | Beige, Brown, Red [W97]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$200</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Gucci GG Canvas Coin Purse | canvas | Size standard size | minor wear visible | MSRP $450. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W98</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-098</div>
+        <div class="title">| Vera Bradley Wallet | Fabric | Navy | Boho-Prep [W98]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Vera Bradley | fabric | light wear, overall good condition | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W99</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-099</div>
+        <div class="title">| Boca's Wallet | Leather | Red | Artisanal [W99]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H00</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-100</div>
+        <div class="title">| Boca's Bag | Leather | Red | Artisanal [H00]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W01</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-101</div>
+        <div class="title">| Diesel Wallet | Leather | Brown [W01]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Diesel | leather | Visible wear and scratches on the surface. | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W02</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-102</div>
+        <div class="title">| Boca's Wallet | Leather | Orange, Yellow | Artisanal [W02]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Minor wear visible on edges. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W03</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-103</div>
+        <div class="title">| Boca's Wallet | Leather | Orange, Yellow | Artisanal [W03]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W04</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-104</div>
+        <div class="title">| Boca's Wallet | Canvas | Brown | Artisanal [W04]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | Visible wear and some damage inside. | let's review together | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.a...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W05</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-105</div>
+        <div class="title">| Boca's Wallet | Leather | Black | Artisanal [W05]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W06</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-106</div>
+        <div class="title">| Lieberkind Wallet | Leather | Brown [W06]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$80</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Lieberkind | leather | Minor signs of wear, generally good condition. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W07</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-107</div>
+        <div class="title">| Perry Ellis Wallet | Leather | Dark Brown [W07]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Perry Ellis | leather | Visible wear and slight discoloration. | MSRP $80. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">P08</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-PCH-2508-108</div>
+        <div class="title">| Kipling Pouch | Canvas | Multicolor [P08]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Kipling | canvas | Minor wear, good overall condition. | MSRP $60. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W09</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-109</div>
+        <div class="title">| Fossil Wallet | Leather | Metallic Brown [W09]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$40</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Fossil | leather | Minor wear visible on the surface. | MSRP $100. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W10</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-110</div>
+        <div class="title">| Boca's Wallet | Fabric and Leather | Black and White | Artisanal [W10]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | fabric and leather | minor wear visible | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">J11</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-JWL-2508-111</div>
+        <div class="title">| Boca's Accessory | Unknown | Multicolor | Artisanal [J11]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$15</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | unknown | some visible wear | MSRP $30. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">J12</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-JWL-2508-112</div>
+        <div class="title">| Boca's Accessory | Plastic | Multicolor | Artisanal [J12]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$15</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | plastic | light wear, good condition | MSRP $25. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">J13</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-JWL-2508-113</div>
+        <div class="title">| Boca's Accessory | Beads | Red, White, Blue | Artisanal [J13]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$15</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | beads | minor wear, overall good condition | MSRP $25. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H14</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-114</div>
+        <div class="title">| Boca's Bag | Beaded | Orange | Artisanal [H14]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$20</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | beaded | Size small | minimal visible wear | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H15</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-115</div>
+        <div class="title">| Boca's Bag | Unknown | Purple | Artisanal [H15]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | unknown | minimal visible wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H16</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-116</div>
+        <div class="title">| Juicy Couture Bag | Canvas | Black [H16]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Juicy Couture | canvas | Visible wear and slight fading. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S17</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-SHO-2508-117</div>
+        <div class="title">| Coach Signature Canvas Sneakers | Canvas | Brown | Top Searched Bag [S17]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Coach Signature Canvas Sneakers | canvas | Size standard size 7 | Moderate wear with visible dirt and scuffing. | let's review together | MSRP $100. I'm here f...</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S18</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHO-2508-118</div>
+        <div class="title">| Boca's Shoes | Unknown | Black | Artisanal [S18]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | unknown | Visible wear and slight scuffing. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W19</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-119</div>
+        <div class="title">| Boca's Wallet | Leather | Brown | Artisanal [W19]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minimal visible wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W20</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-120</div>
+        <div class="title">| Boca's Wallet | Leather | Brown | Artisanal [W20]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$20</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | Size small | visible wear and creases | let's review together | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi....</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W21</div>
+          <div class="category">Wallet</div>
+        </div>
+        <div class="sku">BB-WLT-2508-121</div>
+        <div class="title">| Fossil Wallet | Canvas | Black with Multicolor Print [W21]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$30</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Fossil | canvas | Minor signs of wear, overall good condition. | MSRP $60. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H22</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-122</div>
+        <div class="title">| Salvatore Ferragamo Case | Leather | Black [H22]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$100</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Salvatore Ferragamo | leather | Minor signs of wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H23</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-HBG-2508-123</div>
+        <div class="title">| Charlotte Olympia Case | Black [H23]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Charlotte Olympia | Minor wear visible on the surface. | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T24</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-TOT-2508-124</div>
+        <div class="title">| Boca's Bag | Cotton | Cream | Artisanal [T24]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$15</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | cotton | Size standard tote size | light wear, clean | MSRP $30. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">S25</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-SHL-2508-125</div>
+        <div class="title">| Boca's Bag | Fabric | Black, Gray, Blue | Artisanal [S25]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$50</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | fabric | minor signs of wear | MSRP $150. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">W26</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-WLT-2508-126</div>
+        <div class="title">| Boca's Bag | Leather | Brown | Artisanal [W26]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$300</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minor signs of wear but overall good condition | MSRP $800. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H27</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-127</div>
+        <div class="title">| Boca's Bag | Leather | Pink | Artisanal [H27]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$150</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | leather | minimal visible wear | MSRP $300. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">T28</div>
+          <div class="category">Bag</div>
+        </div>
+        <div class="sku">BB-TOT-2508-128</div>
+        <div class="title">| Bvlgari Bag | Canvas | Black [T28]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$300</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Bvlgari | canvas | Minor signs of wear, generally good condition. | MSRP $800. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H29</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-129</div>
+        <div class="title">| Boca's Bag | Canvas | Navy Blue with Pink Flamingos | Artisanal [H29]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$25</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minor wear, overall good condition | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+      <div class="label">
+        <div class="header">
+          <div class="callout">H30</div>
+          <div class="category">Artisanal</div>
+        </div>
+        <div class="sku">BB-HBG-2508-130</div>
+        <div class="title">| Boca's Bag | Canvas | Navy Blue | Artisanal [H30]</div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Condition:</span>
+            <span class="detail-value">Good</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">$25</span>
+          </div>
+        </div>
+        <div class="description">The Story Behind: Boca's unknown | canvas | minimal visible wear | MSRP $50. I'm here for any questions. Enjoy 20 free flips at flippi.ai 🖤</div>
+        <div class="footer">
+          <div class="bin-location">Bin: ___________</div>
+          <div class="notes">Notes: ___________</div>
+        </div>
+      </div>
+    
+</body>
+</html>

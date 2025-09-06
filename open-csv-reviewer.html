@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open CSV Reviewer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .button-container {
+            text-align: center;
+        }
+        .open-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .open-button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .open-button:active {
+            transform: translateY(0);
+        }
+        .icon {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+        .description {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <button class="open-button" onclick="openCSVReviewer()">
+            <span class="icon">📊</span>
+            Open CSV Reviewer
+        </button>
+        <div class="description">
+            Click to open the Whatnot CSV review tool
+        </div>
+    </div>
+    
+    <script>
+        function openCSVReviewer() {
+            // Open the CSV reviewer
+            window.location.href = 'csv-reviewer.html';
+        }
+    </script>
+</body>
+</html>
